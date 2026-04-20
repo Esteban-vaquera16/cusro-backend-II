@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
@@ -19,10 +21,10 @@ app.use(passport.initialize());
 app.use("/api/sessions", sessionsRouter);
 app.use("/api/users", usersRouter);
 
-mongoose.connect("mongodb://127.0.0.1:27017/ecommerce")
+mongoose.connect(process.env.MONGO_URL)
   .then(() => console.log("DB conectada"))
   .catch((err) => console.log("Error DB:", err));
 
-app.listen(8080, () => {
+app.listen(process.env.PORT || 8080, () => {
   console.log("Servidor corriendo en puerto 8080");
 });

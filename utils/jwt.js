@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 
-const PRIVATE_KEY = "tu_clave_secreta";
+const PRIVATE_KEY = process.env.JWT_PRIVATE_KEY;
 
 const generateToken = (user) => {
   return jwt.sign(
